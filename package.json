@@ -1,0 +1,20 @@
+{
+  "name": "windows-explorer",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "bunx concurrently -n api,web -c auto \"bun --cwd apps/api dev\" \"bun --cwd apps/web dev\"",
+    "build": "bun --cwd apps/web build",
+    "start:api": "bun --cwd apps/api start",
+    "start:web": "bun --cwd apps/web preview"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^9.0.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
